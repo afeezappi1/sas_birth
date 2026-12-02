@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasmita Das - Official Report 💖</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Comic+Neue:wght@700&family=Quicksand:wght@500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ffe6e6, #e6e6ff, #ffebf5);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Quicksand', sans-serif;
+    color: #4a3b52;
+    overflow-x: hidden;
+    padding: 2rem;
+}
+
+.custom-cursor {
+    width: 30px; height: 30px; position: fixed; pointer-events: none;
+    z-index: 9999; mix-blend-mode: difference;
+}
+.custom-cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 0 5px rgba(255,182,193,.5)); }
+
+.container { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+
+h1 {
+    font-family: 'Bubblegum Sans', cursive; font-size: 3rem; color: #ff69b4;
+    text-shadow: 2px 2px 4px rgba(255,105,180,.3); margin-bottom: .5rem;
+    animation: bounce 1s ease infinite;
+}
+h2 { font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: #c04b95; margin-bottom: 1rem; }
+.subtitle { margin-bottom: 2rem; font-size: 1.05rem; }
+.hint { margin-bottom: 1rem; opacity: .75; }
+.block { margin: 3rem 0; }
+
+.reason-card {
+    background: rgba(255,255,255,.9); border-radius: 20px; padding: 2rem; margin: 1rem 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+.reason-text { font-size: 1.15rem; line-height: 1.6; }
+.reason-counter { font-size: .9rem; color: #ff69b4; margin-top: 1rem; opacity: .8; min-height: 1.2em; }
+
+.shuffle-button {
+    display: inline-block; text-decoration: none;
+    background: linear-gradient(45deg, #ff69b4, #ff99cc); border: none; border-radius: 50px;
+    padding: 1rem 2rem; font-size: 1.2rem; color: white; margin: 1.5rem 0 .5rem;
+    transition: transform .3s; font-family: 'Comic Neue', cursive;
+    box-shadow: 0 5px 15px rgba(255,105,180,.3);
+}
+.shuffle-button:hover { transform: scale(1.08); }
+.shuffle-button.small { padding: .7rem 1.4rem; font-size: 1rem; margin: 1rem .4rem 0; }
+.dodge { background: linear-gradient(45deg, #9b6dff, #ff6dc7); transition: transform .25s; }
+
+.word-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.word-card {
+    background: rgba(255,255,255,.9); border-radius: 20px; padding: 1.5rem;
+    font-family: 'Bubblegum Sans', cursive; font-size: 1.6rem; color: #ff69b4;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1); min-height: 110px;
+    display: flex; align-items: center; justify-content: center; line-height: 1.4;
+}
+.word-card.open { font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: .95rem; color: #4a3b52; }
+
+.search-box { background: rgba(255,255,255,.9); border-radius: 20px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,.1); }
+.search-bar { border: 2px solid #ffb3d9; border-radius: 50px; padding: .8rem 1.2rem; text-align: left; min-height: 3rem; font-size: 1.05rem; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: #ff69b4; margin-left: 2px; vertical-align: middle; animation: blink .8s infinite; }
+.progress { height: 8px; background: #ffe0ef; border-radius: 8px; margin: 1rem 0; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff69b4, #9b6dff); transition: width .8s ease; }
+.search-status { min-height: 1.5em; opacity: .8; }
+.search-result { margin-top: .5rem; font-size: 1.1rem; line-height: 1.6; }
+
+.sorry-reply { margin-top: 1rem; font-weight: 700; color: #c04b95; min-height: 1.5em; }
+
+.ending-section { margin: 4rem 0 2rem; padding: 2rem; text-align: center; }
+.ending-text {
+    font-family: 'Bubblegum Sans', cursive; font-size: 1.8rem; line-height: 1.5; color: #ff69b4;
+    margin: 1.5rem 0; opacity: 0; transform: translateY(20px);
+}
+.teddy-hug { width: 200px; margin: 0 auto; transform: scale(0); }
+.teddy-hug img { width: 100%; border-radius: 20px; }
+
+@keyframes gradientBG { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (hover: none) { * { cursor: auto; } .custom-cursor { display: none; } }
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; } h2 { font-size: 1.6rem; }
+    .reason-text { font-size: 1rem; } .ending-text { font-size: 1.4rem; }
+}
+
+</style>
+</head>
+<body>
+    <div class="custom-cursor">
+        <svg viewBox="0 0 24 24">
+            <path fill="#ff69b4" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <h1>Happy Birthday Sasmita 💖</h1>
+        <p class="subtitle">Official report on Sasmita Das. Verified by Afeez </p>
+
+        <!-- 1. QUALITIES -->
+        <section class="block">
+            <h2>Her Qualities 📋</h2>
+            <div id="reasons-container"></div>
+            <button class="shuffle-button" id="next-quality">Show me a quality 💕</button>
+            <div class="reason-counter"></div>
+        </section>
+
+        <!-- 2. FAVOURITE WORDS -->
+        <section class="block">
+            <h2>Her Favourite Words 🗣️</h2>
+            <p class="hint">Tap each one. I have notes.</p>
+            <div class="word-grid">
+                <div class="word-card" data-tease="Jab bhi kuch hota hai, pehle 'aree yaar'. Good news? Aree yaar. Bad news? Aree yaar. Pizza late? ...Aree yaar. Tumhare 'aree yaar' mein poori ek emotion series hai 😂">Aree yaar</div>
+                <div class="word-card" data-tease="Kya khana hai? Pta nhi. Kab sogi? Pta nhi. Mood kaisa hai? Pta nhi. Itna kuch 'pta nhi' hai... toh pta kya hai exactly? 🤔😂">Pta nhi</div>
+                <div class="word-card" data-tease="Main kuch poochta hoon, tum 'rehendo' bolke baat band. Nahi rehne dunga madam, bolna padega 😌 (but fine, aaj birthday hai, aaj rehendo.)">Rehendo</div>
+            </div>
+        </section>
+
+        <!-- 3. BOYFRIEND SEARCH -->
+        <section class="block">
+            <h2>Important Investigation 🕵️</h2>
+            <p class="hint">I searched everywhere. Seriously.</p>
+            <div class="search-box">
+                <div class="search-bar"><span id="search-query"></span><span class="caret"></span></div>
+                <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="search-status" id="search-status"></div>
+                <div class="search-result" id="search-result"></div>
+            </div>
+            <button class="shuffle-button" id="search-btn">Search 🔍</button>
+        </section>
+
+        <!-- 4. SORRY -->
+        <section class="block">
+            <h2>A Small Confession 🙈</h2>
+            <div class="reason-card sorry-card">
+                <p class="reason-text">Sach bolu toh... kabhi kabhi main tumhari profile dekh leta hoon. <b>Kabhi kabhi.</b> (Sirf zyada nahi. Shayad.) Toh... <b>sorry</b> 🙏 Maaf kar do?</p>
+                <div class="sorry-buttons">
+                    <button class="shuffle-button small" id="forgive-btn">Maaf kiya 🥰</button>
+                    <button class="shuffle-button small dodge" id="dodge-btn">Pta nhi 😏</button>
+                </div>
+                <p class="sorry-reply" id="sorry-reply"></p>
+            </div>
+        </section>
+
+        <!-- ENDING -->
+        <div class="ending-section">
+            <div class="teddy-hug">
+                <img src="./gif2.gif" alt="Teddy Hug">
+            </div>
+            <div class="ending-text">
+               You're the BESTEST, Sasmita! 🎂
+            </div>
+            <a href="last.html" class="shuffle-button link-btn">One last thing... 💌</a>
+        </div>
+    </div>
+
+    <script>
+// ---------- Custom cursor ----------
+const cursorEl = document.querySelector('.custom-cursor');
+document.addEventListener('mousemove', (e) => {
+    cursorEl.style.left = e.clientX - 15 + 'px';
+    cursorEl.style.top = e.clientY - 15 + 'px';
+});
+
+// ---------- Qualities ----------
+const qualities = [
+    { icon: '🌷', title: 'Very kind', text: 'Itni kind ho ki kabhi kabhi lagta hai duniya tumhare layak hi nahi. (Aree yaar, ye compliment hai, mat bolna "kuch bhi" 😌)' },
+    { icon: '🌸', title: 'Pretty', text: 'Haan, bol diya. Ab ye mat bolna "pta nhi". Mujhe pta hai, aur ab tumhe bhi pta hai 😎' },
+    { icon: '😴', title: 'Always a little sleepy', text: 'Tum aur neend ek hi package ho. Agar sleeping ka award hota, tum nominee nahi, judge hoti 😂' },
+    { icon: '🤝', title: 'Stranger to friend', text: 'Pichle saal ek stranger, is saal ek known friend. Best upgrade of the year, mera hi nahi, shayad tumhara bhi 😌' },
+    { icon: '😊', title: 'Smile', text: 'Jab smile karti ho na... network weak ho jata hai. Scientists bhi confused hain 🤭' },
+    { icon: '💬', title: 'Great to talk to', text: 'Baat karte karte time ka pta hi nahi chalta. Aur haan, tumhara "rehendo" bhi ab cute lagne laga hai 🙃' }
+];
+
+const container = document.getElementById('reasons-container');
+const nextBtn = document.getElementById('next-quality');
+const counter = document.querySelector('.reason-counter');
+let qIndex = 0;
+
+nextBtn.addEventListener('click', () => {
+    const q = qualities[qIndex % qualities.length];
+    const card = document.createElement('div');
+    card.className = 'reason-card';
+    card.innerHTML = `<div class="reason-text"><b>${q.icon} ${q.title}</b><br>${q.text}</div>`;
+    container.innerHTML = '';
+    container.appendChild(card);
+    gsap.from(card, { opacity: 0, y: 30, scale: 0.95, duration: 0.5, ease: 'back.out(1.6)' });
+
+    qIndex++;
+    const shown = Math.min(qIndex, qualities.length);
+    counter.textContent = `Quality ${shown} of ${qualities.length}`;
+    nextBtn.textContent = qIndex >= qualities.length ? 'Start again? Pta nhi kitni baar 😏' : 'Next quality 💕';
+});
+
+// ---------- Favourite words ----------
+document.querySelectorAll('.word-card').forEach((card) => {
+    const original = card.textContent;
+    card.addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        card.textContent = open ? card.dataset.tease : original;
+        gsap.fromTo(card, { scale: 0.95 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' });
+    });
+});
+
+// ---------- Boyfriend search ----------
+const searchBtn = document.getElementById('search-btn');
+const queryEl = document.getElementById('search-query');
+const fill = document.getElementById('progress-fill');
+const statusEl = document.getElementById('search-status');
+const resultEl = document.getElementById('search-result');
+let searching = false;
+
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+searchBtn.addEventListener('click', async () => {
+    if (searching) return;
+    searching = true;
+    searchBtn.textContent = 'Searching...';
+    queryEl.textContent = '';
+    resultEl.textContent = '';
+    fill.style.width = '0%';
+
+    const query = 'Sasmita Das boyfriend';
+    for (const ch of query) { queryEl.textContent += ch; await sleep(70); }
+
+    const steps = [
+        'Checking Instagram... 📱',
+        'Checking friends list... 👀',
+        'Asking "aree yaar" for help... 🗣️',
+        'Asking "pta nhi" for help... 🤷',
+        'Asking "rehendo" for help... 🙅'
+    ];
+    for (let i = 0; i < steps.length; i++) {
+        statusEl.textContent = steps[i];
+        fill.style.width = ((i + 1) / steps.length) * 100 + '%';
+        await sleep(900);
+    }
+
+    statusEl.textContent = '';
+    resultEl.innerHTML = '❌ <b>Boyfriend not found.</b><br>0 results. Only one suspicious friend found nearby: Afeez 😎<br><small>(Relax, friend only. Probably the system is down, or you are just too picky. Pta nhi 😌)</small>';
+    gsap.from(resultEl, { opacity: 0, y: 15, duration: 0.6 });
+    searchBtn.textContent = 'Search again? 🔍';
+    searching = false;
+});
+
+// ---------- Sorry ----------
+const reply = document.getElementById('sorry-reply');
+document.getElementById('forgive-btn').addEventListener('click', () => {
+    reply.textContent = 'Yay! Thank you 🥹 Next time permission leke dekhunga. (Maybe.)';
+    gsap.from(reply, { opacity: 0, y: 10, duration: 0.5 });
+});
+
+const dodge = document.getElementById('dodge-btn');
+let dodges = 0;
+function runAway() {
+    if (dodges >= 4) {
+        dodge.textContent = 'Okay okay, maaf kar do na 🥺';
+        dodge.style.transform = 'none';
+        return;
+    }
+    dodges++;
+    dodge.style.transform = `translate(${Math.random() * 120 - 60}px, ${Math.random() * 60 - 30}px)`;
+}
+dodge.addEventListener('mouseenter', runAway);
+dodge.addEventListener('click', runAway);
+
+// ---------- Ending reveal ----------
+const ending = document.querySelector('.ending-section');
+new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) {
+        gsap.to('.teddy-hug', { scale: 1, duration: 1, ease: 'elastic.out(1,0.6)' });
+        gsap.to('.ending-text', { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+        obs.disconnect();
+    }
+}, { threshold: 0.4 }).observe(ending);
+
+</script>
+</body>
+</html>

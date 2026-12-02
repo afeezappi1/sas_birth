@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For Sasmita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --border-glow:#ff7fbf; --accent-purple:#8f7cff; --vector-color:#f8f4ff; --text-color:#2e223a; }
+        * { box-sizing: border-box; }
+        body { margin:0; background: radial-gradient(circle at top left, rgba(255,127,191,.18), transparent 24%), linear-gradient(135deg,#06050b 0%,#120d23 40%,#25123a 100%); font-family:'Plus Jakarta Sans',sans-serif; height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; color:var(--vector-color); }
+        .workspace { position:relative; width:90%; max-width:850px; height:650px; background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.14); border-radius:32px; backdrop-filter:blur(20px); display:flex; justify-content:center; align-items:flex-end; padding-bottom:50px; box-shadow:0 30px 70px rgba(0,0,0,.55); }
+        .typewriter-container { position:relative; width:500px; height:360px; display:flex; flex-direction:column; align-items:center; z-index:5; }
+        .paper-viewport { position:absolute; bottom:220px; width:340px; height:240px; overflow:hidden; border:3px solid rgba(143,124,255,.55); border-bottom:none; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#fffdf9,#fff3f7); box-shadow:0 16px 40px rgba(255,127,191,.14); z-index:1; }
+        .paper-roller { width:100%; padding:25px 25px 100px; display:flex; flex-direction:column; transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+        .paper-content { font-family:'Courier Prime',monospace; font-size:1.05rem; line-height:1.6; color:var(--text-color); white-space:pre-wrap; word-wrap:break-word; }
+        .cursor { display:inline-block; width:2px; height:1.2rem; background:linear-gradient(180deg,var(--border-glow),var(--accent-purple)); margin-left:2px; animation:blink .8s infinite; vertical-align:middle; }
+        @keyframes blink { 50% { opacity:0; } }
+        .typewriter-body { position:absolute; bottom:0; width:480px; height:230px; background:linear-gradient(180deg,#1d172b,#100d19); border:4px solid rgba(248,244,255,.95); border-radius:28px 28px 16px 16px; z-index:6; box-shadow:0 22px 48px rgba(0,0,0,.45); overflow:hidden; }
+        .typewriter-top { width:100%; height:60px; border-bottom:4px solid rgba(248,244,255,.95); background:linear-gradient(90deg,#241d34,#1b1427); position:relative; display:flex; justify-content:center; }
+        .typewriter-top::before { content:''; position:absolute; bottom:-4px; width:160px; height:40px; border:4px solid rgba(248,244,255,.95); border-bottom:none; border-radius:14px 14px 0 0; background:linear-gradient(180deg,#19162b,#0f0b17); }
+        .carriage-knob { position:absolute; top:15px; width:16px; height:26px; background:linear-gradient(135deg,#433b58,#221e2d); border:3px solid rgba(248,244,255,.95); border-radius:4px; }
+        .knob-left { left:-8px; transform:rotate(-90deg); } .knob-right { right:-8px; transform:rotate(90deg); }
+        .keyboard-area { width:100%; height:166px; padding:20px 35px; display:flex; flex-direction:column; gap:12px; background:linear-gradient(180deg,#14101f,#0e0b15); }
+        .key-row { display:flex; justify-content:center; gap:10px; }
+        .key { width:26px; height:26px; border:2.5px solid rgba(248,244,255,.9); border-radius:50%; background:rgba(255,255,255,.04); transition:transform .05s; }
+        .key.striking { transform:scale(.8); background:linear-gradient(135deg,var(--border-glow),var(--accent-purple)); border-color:#fff; box-shadow:0 0 16px rgba(255,127,191,.4); }
+        .space-bar { width:200px; height:16px; border:2.5px solid rgba(248,244,255,.95); border-radius:8px; background:rgba(255,255,255,.04); }
+        .space-bar.striking { background:linear-gradient(135deg,var(--border-glow),var(--accent-purple)); border-color:#fff; }
+        .piston-hand { position:absolute; bottom:-60px; width:8px; height:180px; background:linear-gradient(to top,transparent,rgba(248,244,255,.9)); z-index:10; pointer-events:none; border-radius:4px; opacity:.8; }
+        .piston-left { left:140px; transform:rotate(-15deg) translateY(20px); }
+        .piston-right { right:140px; transform:rotate(15deg) translateY(20px); }
+        .piston-left.strike-act { animation:lStrike .15s ease-in-out; }
+        .piston-right.strike-act { animation:rStrike .15s ease-in-out; }
+        @keyframes lStrike { 0%,100% { transform:rotate(-15deg) translateY(20px); } 50% { transform:rotate(-5deg) translateY(-25px) translateX(25px); } }
+        @keyframes rStrike { 0%,100% { transform:rotate(15deg) translateY(20px); } 50% { transform:rotate(5deg) translateY(-25px) translateX(-25px); } }
+        .overlay-trigger { position:fixed; inset:0; background:linear-gradient(135deg,rgba(6,5,11,.98),rgba(37,18,58,.95)); z-index:100; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:1rem; transition:opacity .8s; }
+        .start-btn { background:linear-gradient(135deg,rgba(255,127,191,.15),rgba(143,124,255,.2)); border:2px solid transparent; color:#fff7fb; padding:16px 40px; border-radius:50px; font-family:inherit; font-size:1.1rem; font-weight:600; cursor:pointer; box-shadow:0 0 24px rgba(143,124,255,.18); transition:all .4s; }
+        .start-btn:hover { background:linear-gradient(135deg,var(--border-glow),var(--accent-purple)); color:#fff; }
+    </style>
+</head>
+<body>
+    <div class="overlay-trigger" id="cover">
+        <p style="margin-bottom:25px;font-size:1.1rem;color:#a49fa9;">Ek last message aa raha hai... skip mat karna 😌</p>
+        <button class="start-btn" onclick="openLetter()">OPEN MY MESSAGE 💌</button>
+    </div>
+
+    <div class="workspace">
+        <div class="typewriter-container">
+            <div class="paper-viewport" id="viewport">
+                <div class="paper-roller" id="paper">
+                    <div class="paper-content"><span id="typewriter-text"></span><span class="cursor"></span></div>
+                </div>
+            </div>
+            <div class="typewriter-body">
+                <div class="typewriter-top">
+                    <div class="carriage-knob knob-left"></div>
+                    <div class="carriage-knob knob-right"></div>
+                </div>
+                <div class="keyboard-area">
+                    <div class="key-row"><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div></div>
+                    <div class="key-row"><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div></div>
+                    <div class="key-row"><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div></div>
+                    <div class="key-row"><div class="space-bar"></div></div>
+                </div>
+            </div>
+            <div class="piston-hand piston-left" id="piston-l"></div>
+            <div class="piston-hand piston-right" id="piston-r"></div>
+        </div>
+    </div>
+
+    <script>
+        const fullLetterMessage =
+`From: Afeez 💫
+
+To: Sasmita 🌸
+
+Hii Sasmita... 🌸
+
+Itna sab kuch dekh liya tumne,
+ab bas ek last baat. 💌
+
+Ek saal pehle tumhe jaanta bhi nahi tha.
+Aaj sochta hoon toh lagta hai,
+kitna kuch miss kar jaata agar woh pehli baat na hoti. 😄
+
+Tumse baat karke din thoda halka ho jaata hai.
+Bina wajah hasna aa jaata hai.
+Aur ye cheez har kisi ke saath nahi hoti. 🤭
+
+Ek sawaal hai...
+Tulips, Roses ya Sunflowers? 🌷🌹🌻
+Jawab sochke rakhna. Kabhi kaam aayega. 😌
+
+Aaj tumhara din hai, Sasmita.
+Cake bhi tumhara, wishes bhi tumhari,
+aur thodi si attention bhi tumhari. 🎂
+
+Dua hai ki tumhari har wish poori ho,
+tumhare saare plans sach ho,
+aur ye saal pichle se bhi zyada khoobsurat ho. ✨
+
+Happy Birthday, Sasmita! 🥳
+
+Aage bhi aise hi baatein hoti rahein... 💫
+
+— From Afeez 💫`;
+
+        const textContainer = document.getElementById('typewriter-text');
+        const paperElement = document.getElementById('paper');
+        const viewportElement = document.getElementById('viewport');
+        const pistonL = document.getElementById('piston-l');
+        const pistonR = document.getElementById('piston-r');
+        const mechanicalKeys = document.querySelectorAll('.key, .space-bar');
+
+        function openLetter() {
+            const cover = document.getElementById('cover');
+            cover.style.opacity = '0';
+            setTimeout(() => { cover.style.display = 'none'; startTypewriterFlow(); }, 800);
+        }
+
+        function startTypewriterFlow() {
+            let i = 0, left = true;
+            function strike() {
+                const p = left ? pistonL : pistonR;
+                p.classList.add('strike-act');
+                setTimeout(() => p.classList.remove('strike-act'), 150);
+                left = !left;
+                const k = mechanicalKeys[Math.floor(Math.random() * mechanicalKeys.length)];
+                k.classList.add('striking');
+                setTimeout(() => k.classList.remove('striking'), 80);
+            }
+            function print() {
+                if (i >= fullLetterMessage.length) return;
+                const ch = fullLetterMessage[i++];
+                textContainer.textContent += ch;
+                strike();
+                const h = paperElement.scrollHeight, vh = viewportElement.clientHeight;
+                if (h > vh - 60) paperElement.style.transform = `translateY(-${h - (vh - 60)}px)`;
+                let d = 90 + Math.random() * 70;
+                if ('.?!'.includes(ch)) d = 650; else if (ch === '\n') d = 500;
+                setTimeout(print, d);
+            }
+            print();
+        }
+    </script>
+</body>
+</html>
